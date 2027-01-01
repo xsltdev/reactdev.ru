@@ -15,7 +15,7 @@ npm install -g pnpm
 Чтобы создать приложение Next.js, откройте терминал, перейдите в папку, в которой вы хотите хранить свой проект, и выполните следующую команду:
 
 ```sh title="Терминал"
-npx create-next-app@latest nextjs-dashboard --example «https://github.com/vercel/next-learn/tree/main/dashboard/starter-example» --use-pnpm
+npx create-next-app@latest nextjs-dashboard --example "https://github.com/vercel/next-learn/tree/main/dashboard/starter-example" --use-pnpm
 ```
 
 Эта команда использует [`create-next-app`](https://nextjs.org/docs/app/api-reference/create-next-app), инструмент интерфейса командной строки (CLI), который создает для вас приложение Next.js. В приведенной выше команде вы также используете флаг `--example` с [начальным примером](https://github.com/vercel/next-learn/tree/main/dashboard/starter-example) для этого курса.

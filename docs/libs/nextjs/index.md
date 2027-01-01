@@ -9,8 +9,8 @@ hide:
 Пройдите путь от новичка до эксперта, изучив основы Next.js и создав полнофункциональный демонстрационный сайт, использующий все новейшие возможности.
 
 -   [Изучаем app router в Next.js](./app-router/index.md): 17 глав, в которых вы пройдете путь от React до Next.js.
--   Основы React: Новичок в React? Узнайте об основных концепциях, которые помогут вам перейти от JavaScript к React.
--   Next.js Pages Router: Узнайте, как создать статический блог с помощью Pages Router.
+-   [Основы React](https://nextjs.org/learn/react-foundations): Новичок в React? Узнайте об основных концепциях, которые помогут вам перейти от JavaScript к React.
+-   [Next.js Pages Router](https://nextjs.org/learn/pages-router): Узнайте, как создать статический блог с помощью Pages Router.
 
 ## Как проходит курс?
 
@@ -89,12 +89,6 @@ hide:
 
     Улучшите загрузку вашего приложения с помощью потоковой передачи и загрузочных скелетов.
 
--   :material-checkbox-intermediate-variant: Частичный рендеринг
-
-    ***
-
-    Первый взгляд на Partial Prerendering и его работу.
-
 -   **[:octicons-search-16: Добавление поиска и пагинации](./app-router/adding-search-and-pagination.md)**
 
     ***
@@ -131,10 +125,10 @@ hide:
 
     Узнайте, как добавить метаданные в приложение Next.js.
 
--   :material-skip-next-circle-outline: Следующие шаги
+-   **[:material-skip-next-circle-outline: Следующие шаги](./app-router/next-steps.md)**
 
     ***
 
-    Заключение курса Дашборд Next.js
+    Заключение курса «Дашборд Next.js».
 
 </div>
