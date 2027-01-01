@@ -18,9 +18,9 @@ hide:
 
     Перевод официальной документации
 
-    **[:octicons-arrow-right-24: Учебник React](learn/index.md)** <small>v18</small>
+    **[:octicons-arrow-right-24: Учебник React](learn/index.md)** <small>v19</small>
 
-    [:octicons-arrow-right-24: API React](./reference/index.md) <small>v18</small>
+    [:octicons-arrow-right-24: API React](./reference/index.md) <small>v19</small>
 
     <small>[:octicons-arrow-right-24: React 16](./archive/react16/tutorial.md)</small>
 
@@ -40,7 +40,7 @@ hide:
 
     Фреймворки для старта нового проекта
 
-    **[:octicons-arrow-right-24: Next.js](libs/nextjs/index.md)** <small>v14+</small>
+    **[:octicons-arrow-right-24: Next.js](libs/nextjs/index.md)** <small>v16</small>
 
     [:octicons-arrow-right-24: Create React App](libs/cra.md)
 
@@ -70,9 +70,9 @@ hide:
 
     **[:octicons-arrow-right-24: XState](libs/xstate.5/index.md)** <small>v5</small>
 
-    [:octicons-arrow-right-24: Zustand](./libs/zustand/getting-started/introduction.md) <small>v4</small>
+    [:octicons-arrow-right-24: Zustand](./libs/zustand/getting-started/introduction.md) <small>v5</small>
 
-    [:octicons-arrow-right-24: React Query](libs/react-query.md)
+    [:octicons-arrow-right-24: TanStack Query](libs/react-query.md) <small>v5</small>
 
     <small>[:octicons-arrow-right-24: XState](libs/xstate/index.md) v4</small>
 
@@ -88,9 +88,11 @@ hide:
 
     Библиотеки организации маршрутизации
 
-    **[:octicons-arrow-right-24: React Router](libs/react-router.6/index.md)** <small>v6</small>
+    **[:octicons-arrow-right-24: React Router](libs/react-router/index.md)** <small>v8</small>
 
-    [:octicons-arrow-right-24: React Router](libs/react-router.md) <small>v5</small>
+    [:octicons-arrow-right-24: React Router](libs/react-router.6/index.md) <small>v6</small>
+
+    [:octicons-arrow-right-24: React Router](libs/react-router.5.md) <small>v5</small>
 
 -   :simple-stylelint:{ .lg .middle } **Стилизация**
 

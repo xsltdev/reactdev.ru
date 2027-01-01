@@ -7,11 +7,11 @@ status: experimental
 
 !!!example "Canary"
 
-    Эти директивы нужны только в том случае, если вы [используете React Server Components](../../learn/start-a-new-react-project.md#bleeding-edge-react-frameworks) или собираете совместимую с ними библиотеку.
+    Эти директивы нужны только в том случае, если вы [используете React Server Components](../../learn/creating-a-react-app.md#bleeding-edge-react-frameworks) или собираете совместимую с ними библиотеку.
 
 !!!info ""
 
-    Директивы содержат указания для [бандлеров, совместимых с React Server Components](../../learn/start-a-new-react-project.md#bleeding-edge-react-frameworks).
+    Директивы содержат указания для [бандлеров, совместимых с React Server Components](../../learn/creating-a-react-app.md#bleeding-edge-react-frameworks).
 
 ## Директивы исходного кода {#source-code-directives}
 

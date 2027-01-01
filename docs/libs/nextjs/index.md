@@ -8,7 +8,7 @@ hide:
 
 Пройдите путь от новичка до эксперта, изучив основы Next.js и создав полнофункциональный демонстрационный сайт, использующий все новейшие возможности.
 
--   [Изучаем app router в Next.js](./app-router/index.md): 16 глав, в которых вы пройдете путь от React до Next.js.
+-   [Изучаем app router в Next.js](./app-router/index.md): 17 глав, в которых вы пройдете путь от React до Next.js.
 -   Основы React: Новичок в React? Узнайте об основных концепциях, которые помогут вам перейти от JavaScript к React.
 -   Next.js Pages Router: Узнайте, как создать статический блог с помощью Pages Router.
 
@@ -113,7 +113,7 @@ hide:
 
     Изящно обрабатывайте ошибки с помощью `error.tsx` и `notFound`.
 
--   :octicons-accessibility-16: Улучшение доступности
+-   **[:octicons-accessibility-16: Улучшение доступности](./app-router/improving-accessibility.md)**
 
     ***
 
@@ -123,7 +123,7 @@ hide:
 
     ***
 
-    Добавьте аутентификацию для защиты маршрутов дашборда с помощью NextAuth.js, серверных действий и Middleware.
+    Добавьте аутентификацию для защиты маршрутов дашборда с помощью NextAuth.js, серверных действий и Proxy.
 
 -   **[:simple-metrodeparis: Добавление метаданных](./app-router/adding-metadata.md)**
 

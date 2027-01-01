@@ -14,6 +14,7 @@ _Состояние_ позволяет компоненту ["запомина�
 
 -   [`useState`](useState.md) объявляет переменную состояния, которую вы можете обновлять напрямую.
 -   [`useReducer`](useReducer.md) объявляет переменную состояния с логикой обновления внутри функции [reducer](../../learn/extracting-state-logic-into-a-reducer.md).
+-   [`useOptimistic`](useOptimistic.md) позволяет показывать другое состояние, пока асинхронное действие ещё выполняется.
 
 ```js
 function ImageGallery() {
@@ -127,7 +128,6 @@ function MessageComponent({ messagePromise }) {
 -   [`useId`](useId.md) позволяет компоненту связать с собой уникальный ID. Обычно используется в API доступности.
 -   [`useSyncExternalStore`](useSyncExternalStore.md) позволяет компоненту подписаться на внешний магазин.
 -   [`useActionState`](useActionState.md) позволяет управлять состоянием действий.
--   [`useOptimistic`](useOptimistic.md) позволяет показывать оптимистичное состояние на время выполнения действия.
 
 ## Ваши собственные хуки {#your-own-hooks}
 

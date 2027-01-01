@@ -9,7 +9,7 @@
 [Create React App](cra.md)
 : Интерфейс командной строки, позволяющий создавать предварительно настроенные React-проекты
 
-**[React Router](react-router.6/index.md)** <small>v6</small>, [React Router](react-router.md) <small>v5</small>
+**[React Router](react-router/index.md)** <small>v8</small>, [React Router](react-router.6/index.md) <small>v6</small>, [React Router](react-router.5.md) <small>v5</small>
 : Маршрутизатор
 
 [Redux](redux/index.md)
@@ -21,8 +21,8 @@
 [Zustand](./zustand/getting-started/introduction.md)
 : Библиотека управления состоянием
 
-[React Query](react-query.md)
-: Библиотека для получения, кэширования, синхронизации и обновления "серверного" состояния в React-приложениях
+[TanStack Query](react-query.md) <small>v5</small>
+: Библиотека для получения, кэширования, синхронизации и обновления серверного состояния в React-приложениях
 
 [React Spring](react-spring.md)
 : Библиотека для анимации интерфейсов

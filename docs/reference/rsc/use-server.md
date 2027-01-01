@@ -8,7 +8,7 @@ description: use server отмечает функции стороны серв�
 
 <RSC>
 
-`'use server'` нужен при [использовании серверных компонентов React](server-components.md).
+`'use server'` нужен при работе с [серверными компонентами React](server-components.md).
 
 </RSC>
 
@@ -131,7 +131,7 @@ export default function App() {
 // requestUsername.js
 'use server';
 
-export default async function requestUsername(formData) {
+export default async function requestUsername(prevState, formData) {
   const username = formData.get('username');
   if (canRequest(username)) {
     // ...
@@ -193,7 +193,7 @@ function LikeButton() {
   return (
     <>
       <p>Total Likes: {likeCount}</p>
-      <button onClick={onClick} disabled={isPending}>Like</button>;
+      <button onClick={onClick} disabled={isPending}>Like</button>
     </>
   );
 }

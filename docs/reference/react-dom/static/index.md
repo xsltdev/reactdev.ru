@@ -4,7 +4,7 @@ description: API react-dom/static позволяют генерировать с
 
 # Обзор Static React DOM API
 
-<big>API `react-dom/static` позволяют генерировать статический HTML для компонентов React. У них меньше возможностей, чем у потоковых API. [Фреймворк](../../../learn/start-a-new-react-project.md#full-stack-frameworks) может вызвать их за вас. Большинству ваших компонентов не нужно их импортировать или использовать.</big>
+<big>API `react-dom/static` позволяют генерировать статический HTML для компонентов React. У них меньше возможностей, чем у потоковых API. [Фреймворк](../../../learn/creating-a-react-app.md#full-stack-frameworks) может вызвать их за вас. Большинству ваших компонентов не нужно их импортировать или использовать.</big>
 
 ## Статические API для веб-потоков {#static-apis-for-web-streams}
 

@@ -445,7 +445,7 @@ export default function StoryTray({ stories }) {
 === "App.js"
 
     ```js
-    import { useState, useEffect } from 'react';
+    import { useEffect } from 'react';
     import { createConnection } from './chat.js';
 
     const serverUrl = 'https://localhost:1234';
@@ -643,7 +643,7 @@ useEffect(() => {
 === "App.js"
 
     ```js
-    import { useState, useEffect } from 'react';
+    import { useEffect } from 'react';
     import { createConnection } from './chat.js';
 
     const serverUrl = 'https://localhost:1234';

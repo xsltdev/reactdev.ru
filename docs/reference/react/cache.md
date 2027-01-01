@@ -7,7 +7,7 @@ description: cache позволяет кэшировать результат в
 
 !!!example "Canary"
 
-    -   `cache` предназначен только для использования с [React Server Components](https://react.dev/blog/2023/03/22/react-labs-what-we-have-been-working-on-march-2023#react-server-components). Смотрите [фреймворки](../../learn/start-a-new-react-project.md#bleeding-edge-react-frameworks), которые поддерживают React Server Components.
+    -   `cache` предназначен только для использования с [React Server Components](https://react.dev/blog/2023/03/22/react-labs-what-we-have-been-working-on-march-2023#react-server-components). Смотрите [фреймворки](../../learn/creating-a-react-app.md#bleeding-edge-react-frameworks), которые поддерживают React Server Components.
 
     -   `cache` доступен только в каналах React [Canary](https://react.dev/community/versioning-policy#canary-channel) и [experimental](https://react.dev/community/versioning-policy#experimental-channel). Пожалуйста, убедитесь, что вы понимаете ограничения, прежде чем использовать `cache` в производстве. Узнайте больше о [каналах выпуска React здесь](https://react.dev/community/versioning-policy#all-release-channels).
 

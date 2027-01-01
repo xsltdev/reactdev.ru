@@ -13,5 +13,6 @@ nav:
     - adding-search-and-pagination.md
     - mutating-data.md
     - error-handling.md
+    - improving-accessibility.md
     - adding-authentication.md
     - adding-metadata.md

@@ -16,6 +16,7 @@ nav:
         - preload.md
         - preloadModule.md
         - render.md
+        - requestFormReset.md
         - unmountComponentAtNode.md
     - client
     - server

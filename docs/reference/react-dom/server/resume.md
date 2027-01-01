@@ -12,7 +12,7 @@ const stream = await resume(reactNode, postponedState, options?)
 
 !!!note "Примечание"
 
-    Этот API зависит от [Web Streams.](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API) Для Node.js используйте [`resumeToNodeStream`](renderToPipeableStream.md).
+    Этот API зависит от [Web Streams.](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API) Для Node.js используйте [`resumeToPipeableStream`](resumeToPipeableStream.md).
 
 ## Описание {#reference}
 

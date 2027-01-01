@@ -45,7 +45,7 @@ description: Встроенный компонент браузера img поз
 
 -   Не передавайте в `src` пустую строку. Из-за этого браузер может снова запросить текущую страницу. В режиме разработки React предупреждает и опускает атрибут. Чтобы не рендерить изображение, не выводите `<img>` или передайте в `src` значение `null`.
 -   `<img>` не может иметь дочерние элементы и не может использовать `dangerouslySetInnerHTML`. React выбросит ошибку, если передать то или другое.
--   `fetchPriority="low"` не мешает React ждать загрузки и декодирования изображения во время клиентского обновления View Transition. Чтобы отказаться от этого поведения, используйте `loading="lazy"` или обработчик `onLoad`.
+-   `fetchPriority="low"` не мешает React ждать загрузки изображения во время клиентского обновления View Transition. Чтобы отказаться от этого поведения, используйте `loading="lazy"` или обработчик `onLoad`.
 
 ## Использование {#usage}
 
@@ -113,25 +113,26 @@ React также не создаёт автоматическую предвар
 
 ### Ожидание изображения во время View Transition {#waiting-for-an-image-during-a-view-transition}
 
-Во время клиентского обновления [`<ViewTransition>`](../../react/ViewTransition.md) React может дождаться загрузки и декодирования изображения, прежде чем начать анимацию. Это происходит, когда рендерится новый `<img>` с непустым `src` или когда у существующего изображения меняется `src` или `srcSet`. Изображение должно находиться внутри поддерева `<ViewTransition>` и не должно иметь `loading="lazy"` или обработчик `onLoad`. Во время синхронных обновлений React не ждёт изображения.
+Во время обновления [`<ViewTransition>`](../../react/ViewTransition.md) React ждёт до 500 мс загрузки видимых изображений, прежде чем начать анимацию. Сюда входят новые `<img>` и существующие изображения, у которых меняется `src` или `srcSet`. `loading="lazy"` или обработчик `onLoad` исключает изображение из ожидания.
 
-Когда граница Suspense раскрывает потоковое содержимое внутри `<ViewTransition>`, React также может ждать видимые изображения с непустым `src`, у которых нет `loading="lazy"`. React перестаёт ждать после таймаута, чтобы медленное изображение не блокировало обновление бесконечно.
-
-В этом примере граница Suspense обёрнута в `<ViewTransition>` и показывает скелетон профиля, пока портрет не загрузится.
-
-Для сравнения вторая кнопка вставляет ту же карточку прямо в DOM. Карточка появляется сразу, а браузер показывает изображение после загрузки:
+Сравните, как одно и то же изображение появляется, когда граница Suspense раскрывает содержимое внутри и вне `<ViewTransition>`:
 
 === "js"
 
     ```js
-    import { ViewTransition, Suspense, useState, startTransition } from 'react';
-    import { freshImageUrl } from './image.js';
-    import VanillaProfile from './VanillaProfile.js';
+    import {
+        ViewTransition,
+        Suspense,
+        use,
+        useState,
+    } from 'react';
+    import { fetchImageSrc } from './image.js';
 
-    function Profile({ src }) {
+    function Profile({ cacheKey }) {
+        const src = use(fetchImageSrc(cacheKey));
         return (
             <div className="card">
-                <img src={src} alt="Jack Pope" width={80} height={80} />
+                <img src={src} alt="" width={80} height={80} />
                 <p>Jack Pope</p>
             </div>
         );
@@ -147,49 +148,33 @@ React также не создаёт автоматическую предвар
     }
 
     export default function App() {
-        const [src, setSrc] = useState(null);
+        const [showWithTransition, setShowWithTransition] =
+            useState(false);
+        const [showWithoutTransition, setShowWithoutTransition] =
+            useState(false);
         return (
             <>
-                <button
-                    onClick={() => {
-                        startTransition(() => {
-                            setSrc(freshImageUrl());
-                        });
-                    }}>
-                    Show profile
+                <button onClick={() => setShowWithTransition(true)}>
+                    Show profile with View Transition
                 </button>
-                {src && (
+                {showWithTransition && (
                     <ViewTransition>
                         <Suspense fallback={<ProfilePlaceholder />}>
-                            <Profile src={src} />
+                            <Profile cacheKey="with-transition" />
                         </Suspense>
                     </ViewTransition>
                 )}
                 <hr />
-                <VanillaProfile />
-            </>
-        );
-    }
-    ```
-
-=== "VanillaProfile.js"
-
-    ```js
-    import { useRef } from 'react';
-    import { freshImageUrl } from './image.js';
-
-    export default function VanillaProfile() {
-        const ref = useRef(null);
-        function show() {
-            ref.current.innerHTML = `<div class="card">
-                <img src="${freshImageUrl()}" alt="Jack Pope" width="80" height="80" />
-                <p>Jack Pope</p>
-            </div>`;
-        }
-        return (
-            <>
-                <button onClick={show}>Show profile (direct DOM update)</button>
-                <div ref={ref} />
+                <button
+                    onClick={() => setShowWithoutTransition(true)}
+                >
+                    Show profile without View Transition
+                </button>
+                {showWithoutTransition && (
+                    <Suspense fallback={<ProfilePlaceholder />}>
+                        <Profile cacheKey="without-transition" />
+                    </Suspense>
+                )}
             </>
         );
     }
@@ -198,10 +183,24 @@ React также не создаёт автоматическую предвар
 === "image.js"
 
     ```js
-    // Add a unique parameter so the image isn't cached,
-    // and every run shows the loading state.
-    export function freshImageUrl() {
-        return 'https://react.dev/images/team/jack-pope.jpg?t=' + Date.now();
+    // Normally, the caching logic would be inside a framework.
+    const cache = new Map();
+
+    export function fetchImageSrc(cacheKey) {
+        if (!cache.has(cacheKey)) {
+            cache.set(cacheKey, loadImageSrc());
+        }
+        return cache.get(cacheKey);
+    }
+
+    async function loadImageSrc() {
+        // Delay the response so the Suspense fallback is visible.
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+        // Add a unique parameter so the image isn't cached.
+        return (
+            'https://react.dev/images/team/jack-pope.jpg?t=' +
+            Date.now()
+        );
     }
     ```
 
@@ -249,5 +248,7 @@ React также не создаёт автоматическую предвар
       }
     }
     ```
+
+С `<ViewTransition>` React держит скелетон видимым до 500 мс, пока загружается изображение, чтобы карточка появилась уже с картинкой. Без `<ViewTransition>` Suspense перестаёт показывать скелетон, как только Promise разрешается. Если изображение ещё грузится, сначала появляется карточка, а картинка всплывает позже.
 
 <small>:material-information-outline: Источник &mdash; [https://react.dev/reference/react-dom/components/img](https://react.dev/reference/react-dom/components/img)</small>

@@ -1552,7 +1552,7 @@ function ChatRoom() {
 === "ChatRoom.js"
 
     ```js
-    import { useState, useEffect } from 'react';
+    import { useEffect } from 'react';
 
     export default function ChatRoom({
     	roomId,
@@ -1680,7 +1680,7 @@ function ChatRoom() {
     === "ChatRoom.js"
 
     	```js
-    	import { useState, useEffect } from 'react';
+    	import { useEffect } from 'react';
 
     	export default function ChatRoom({
     		roomId,
@@ -1793,7 +1793,7 @@ function ChatRoom() {
     === "ChatRoom.js"
 
     	```js
-    	import { useState, useEffect } from 'react';
+    	import { useEffect } from 'react';
     	import {
     		createEncryptedConnection,
     		createUnencryptedConnection,

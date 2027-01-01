@@ -80,7 +80,7 @@ React сам выбирает тип анимации перехода вида:
 
 По умолчанию `<ViewTransition>` анимируется плавным перекрёстным затуханием (cross-fade) — это переход вида браузера по умолчанию.
 
-Анимацию можно настроить, передав [класс перехода вида](#view-transition-class) компоненту `<ViewTransition>` для каждого вида триггера (см. [Стилизация переходов вида](#styling-view-transitions)), либо через [события ViewTransition](#view-transition-events), чтобы управлять анимацией на JavaScript с помощью [Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API).
+Анимацию можно настроить, передав [класс перехода вида](#view-transition-class) компоненту `<ViewTransition>` для каждого вида триггера (см. [Стилизация переходов вида](#styling-view-transitions)), либо через [события ViewTransition](#view-transition-event), чтобы управлять анимацией на JavaScript с помощью [Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API).
 
 !!!note "Всегда проверяйте `prefers-reduced-motion`"
 
@@ -1265,9 +1265,9 @@ items.map(item => <div><Component key={item.id} item={item} /></div>)
 
 ### Анимация при появлении содержимого Suspense {#animating-from-suspense-content}
 
-Как и любой переход, React ждёт данные и новый CSS (`<link rel="stylesheet" precedence="...">`), прежде чем запустить анимацию. Кроме того, ViewTransition ждёт до 500 мс загрузки новых шрифтов, прежде чем начать анимацию, чтобы они не мигнули позже. По той же причине изображение внутри ViewTransition дождётся загрузки этого изображения. Примеры [ожидания шрифта](Suspense.md#waiting-for-a-font-to-load) и [ожидания изображения](Suspense.md#waiting-for-an-image-to-load) есть на странице Suspense.
+Как и любой переход, React ждёт данные и новый CSS (`<link rel="stylesheet" precedence="...">`), прежде чем запустить анимацию. `<ViewTransition>` также ждёт до 500 мс загрузки новых шрифтов и видимых изображений, чтобы они не мигнули после начала анимации. Примеры [ожидания шрифта](Suspense.md#waiting-for-a-font-to-load) и [ожидания изображения](Suspense.md#waiting-for-an-image-to-load) есть на странице Suspense.
 
-Если это происходит внутри нового экземпляра границы приостановки, сначала показывается фолбэк. Когда граница приостановки полностью загрузится, она запускает `<ViewTransition>`, чтобы анимировать появление содержимого.
+Если содержимое находится внутри новой границы приостановки, React сначала показывает фолбэк. Когда граница закончит загрузку, `<ViewTransition>` анимирует появление содержимого.
 
 Границы приостановки можно анимировать двумя способами в зависимости от того, куда поместить `<ViewTransition>`:
 
@@ -1331,7 +1331,7 @@ items.map(item => <div><Component key={item.id} item={item} /></div>)
 
     ```js
 
-    import {ViewTransition, useState, startTransition, Suspense} from 'react';
+    import { ViewTransition, Suspense, useState } from 'react';
     import {Video, VideoPlaceholder} from './Video';
     import {useLazyVideoData} from './data';
 
@@ -1344,12 +1344,7 @@ items.map(item => <div><Component key={item.id} item={item} /></div>)
         const [showItem, setShowItem] = useState(false);
         return (
             <>
-                <button
-                    onClick={() => {
-                        startTransition(() => {
-                            setShowItem((prev) => !prev);
-                        });
-                    }}>
+                <button onClick={() => setShowItem((prev) => !prev)}>
                     {showItem ? '➖' : '➕'}
                 </button>
                 {showItem ? (

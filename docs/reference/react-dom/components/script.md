@@ -43,7 +43,7 @@ description: Встроенный компонент браузера script п�
 -   `integrity`: строка. Криптографический хэш скрипта для [проверки его подлинности](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity).
 -   `noModule`: булево. Отключает скрипт в браузерах, поддерживающих ES-модули, и позволяет использовать запасной скрипт в браузерах, которые этого не делают.
 -   `nonce`: строка. Криптографический [nonce для разрешения ресурса](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/nonce) при использовании строгой политики безопасности содержимого.
--   `referrer`: строка. Указывает [какой заголовок Referer отправить](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script#referrerpolicy) при выборке скрипта и любых ресурсов, которые скрипт в свою очередь берет.
+-   `referrerPolicy`: строка. Задаёт [политику реферера](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script#referrerpolicy) при загрузке скрипта и любых модулей, которые он импортирует.
 -   `type`: строка. Указывает, является ли скрипт [классическим скриптом, ES-модулем или import map](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type).
 
 Реквизиты, отключающие [особое отношение React к скриптам](#special-rendering-behavior):

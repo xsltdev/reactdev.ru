@@ -7,7 +7,7 @@ status: experimental
 
 !!!example "Canary"
 
-    `'use client'` необходим только в том случае, если вы [используете React Server Components](../../learn/start-a-new-react-project.md#bleeding-edge-react-frameworks) или создаете совместимую с ними библиотеку.
+    `'use client'` необходим только в том случае, если вы [используете React Server Components](../../learn/creating-a-react-app.md#bleeding-edge-react-frameworks) или создаете совместимую с ними библиотеку.
 
 <big>`'use client'` позволяет отметить, какой код выполняется на клиенте.</big>
 
@@ -35,7 +35,7 @@ export default function RichTextEditor({
 }
 ```
 
-Когда файл, помеченный директивой `'use client'`, импортируется из серверного компонента, [совместимые бандлеры](../../learn/start-a-new-react-project.md#bleeding-edge-react-frameworks) будут рассматривать импорт модуля как границу между кодом, выполняемым на сервере, и кодом, выполняемым на клиенте.
+Когда файл, помеченный директивой `'use client'`, импортируется из серверного компонента, [совместимые бандлеры](../../learn/creating-a-react-app.md#bleeding-edge-react-frameworks) будут рассматривать импорт модуля как границу между кодом, выполняемым на сервере, и кодом, выполняемым на клиенте.
 
 Будучи зависимостями `RichTextEditor`, `formatDate` и `Button` также будут оцениваться на клиенте, независимо от того, содержат ли их модули директиву `'use client'`. Обратите внимание, что один модуль может оцениваться на сервере при импорте из серверного кода и на клиенте при импорте из клиентского кода.
 
