@@ -97,7 +97,7 @@ root.unmount();
 
 ### Гидрирование серверного HTML {#hydrating-server-rendered-html}
 
-Если HTML вашего приложения был сгенерирован [`react-dom/server`](./createRoot.md), вам нужно _гидрировать_ его на клиенте.
+Если HTML вашего приложения был сгенерирован [`react-dom/server`](../server/index.md), вам нужно _гидрировать_ его на клиенте.
 
 ```js
 import { hydrateRoot } from 'react-dom/client';
@@ -446,7 +446,7 @@ const root = hydrateRoot(container, <App />, {
     hydrateRoot(container, <App />, {
         // Keep in mind to remove these options in development to leverage
         // React's default handlers or implement your own overlay for development.
-        // The handlers are only specfied unconditionally here for demonstration purposes.
+        // The handlers are only specified unconditionally here for demonstration purposes.
         onCaughtError: onCaughtErrorProd,
         onRecoverableError: onRecoverableErrorProd,
         onUncaughtError: onUncaughtErrorProd,

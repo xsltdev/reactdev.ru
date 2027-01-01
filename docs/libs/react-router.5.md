@@ -4,6 +4,8 @@
 
     Это перевод документации по [React Router v5.x :octicons-tag-24:](https://v5.reactrouter.com/web/guides/quick-start)
 
+    **Актуальная документация здесь &mdash; [React Router](./react-router/index.md)**
+
     **Перевод шестой версии здесь &mdash; [React Router v6](./react-router.6/index.md)**
 
 ## Примеры

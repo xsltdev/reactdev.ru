@@ -413,7 +413,7 @@ function onAgeChange(e) {
 
     В примере следующее значение считается из `optimisticIsLiked`. Это работает, если базовое состояние не изменится. Если базовое состояние может измениться, пока действие ожидает, лучше функция обновления или редюсер.
 
-    Пример есть в разделе [Обновление состояния на основе текущего состояния](#updating-state-based-on-current-state).
+    Пример есть в разделе [Оптимистичные обновления показывают устаревшие значения](#my-optimistic-updates-show-stale-values).
 
 ### Обновление нескольких значений вместе {#updating-multiple-values-together}
 
@@ -1098,7 +1098,7 @@ const [optimistic, adjust] = useOptimistic(count, (current, delta) => current + 
 adjust(1);  // Always adds 1 to whatever the current count is
 ```
 
-Подробности в разделе [Обновление состояния на основе текущего состояния](#updating-state-based-on-current-state).
+Подробности в разделе [Оптимистичные обновления показывают устаревшие значения](#my-optimistic-updates-show-stale-values).
 
 ### Непонятно, ожидает ли оптимистичное обновление {#i-dont-know-if-my-optimistic-update-is-pending}
 

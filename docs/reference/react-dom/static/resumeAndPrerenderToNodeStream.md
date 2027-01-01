@@ -50,7 +50,7 @@ async function handler(request, writable) {
 
 -   Если рендеринг прошёл успешно, промис разрешится в объект, содержащий:
     -   `prelude`: [веб-поток](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API) HTML. Этот поток можно использовать, чтобы отправлять ответ частями, или прочитать весь поток в строку.
-    -   `postponed`: непрозрачный объект, сериализуемый в JSON, который можно передать в [`resumeToNodeStream`](../server/resume.md) или [`resumeAndPrerenderToNodeStream`](resumeAndPrerenderToNodeStream.md), если `resumeAndPrerenderToNodeStream` прерван.
+    -   `postponed`: непрозрачный объект, сериализуемый в JSON, который можно передать в [`resumeToPipeableStream`](../server/resumeToPipeableStream.md) или [`resumeAndPrerenderToNodeStream`](resumeAndPrerenderToNodeStream.md), если `resumeAndPrerenderToNodeStream` прерван.
 -   Если рендеринг не удался, промис будет отклонён. [Используйте это, чтобы вывести резервную оболочку.](../server/renderToPipeableStream.md#recovering-from-errors-inside-the-shell)
 
 #### Предупреждения {#caveats}

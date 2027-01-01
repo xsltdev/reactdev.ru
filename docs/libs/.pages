@@ -4,8 +4,9 @@ nav:
     - nextjs
     - graphql
     - cra.md
-    - react-router.md
+    - react-router
     - react-router.6
+    - react-router.5.md
     - redux
     - redux-toolkit.md
     - zustand

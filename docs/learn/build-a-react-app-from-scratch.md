@@ -20,7 +20,7 @@ description: Если у вашего приложения есть ограни
 
     Этот путь также усложняет получение поддержки: маршрутизация, получение данных и другие возможности будут устроены уникально для вашей ситуации. Выбирайте этот вариант, только если вам комфортно решать такие задачи самостоятельно или если вы уверены, что эти возможности вам никогда не понадобятся.
 
-    Список рекомендуемых фреймворков смотрите в статье [Создание приложения React](start-a-new-react-project.md).
+    Список рекомендуемых фреймворков смотрите в статье [Создание приложения React](creating-a-react-app.md).
 
 ## Шаг 1: Установите инструмент сборки {#step-1-install-a-build-tool}
 
@@ -36,7 +36,7 @@ npm create vite@latest my-app -- --template react-ts
 
 Vite придерживается своего подхода и поставляется с разумными настройками по умолчанию. У Vite богатая экосистема плагинов для fast refresh, JSX, Babel/SWC и других типичных возможностей. Чтобы начать, смотрите [плагин React](https://vite.dev/plugins/#vitejs-plugin-react) или [плагин React SWC](https://vite.dev/plugins/#vitejs-plugin-react-swc) для Vite и [пример проекта React SSR](https://vite.dev/guide/ssr.html#example-projects).
 
-Vite уже используется как инструмент сборки в одном из [рекомендуемых нами фреймворков](start-a-new-react-project.md): [React Router](https://reactrouter.com/start/framework/installation).
+Vite уже используется как инструмент сборки в одном из [рекомендуемых нами фреймворков](creating-a-react-app.md): [React Router](https://reactrouter.com/start/framework/installation).
 
 ### Parcel {#parcel}
 
@@ -131,6 +131,6 @@ npx create-rsbuild --template react
 
 Это лишь несколько примеров возможностей, которые придётся продумать новому приложению при сборке с нуля. Со многими ограничениями, на которые вы наткнётесь, будет трудно справиться: задачи связаны друг с другом и могут требовать глубокой экспертизы в областях, которые вам незнакомы.
 
-Если вы не хотите решать эти задачи самостоятельно, можно [начать с фреймворка](start-a-new-react-project.md), в котором эти возможности есть из коробки.
+Если вы не хотите решать эти задачи самостоятельно, можно [начать с фреймворка](creating-a-react-app.md), в котором эти возможности есть из коробки.
 
 <small>:material-information-outline: Источник &mdash; [https://react.dev/learn/build-a-react-app-from-scratch](https://react.dev/learn/build-a-react-app-from-scratch)</small>

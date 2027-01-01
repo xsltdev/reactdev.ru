@@ -15,7 +15,7 @@ description: TypeScript - это популярный способ добавл�
 
 ## Установка {#installation}
 
-Все [продуктовые React-фреймворки](./start-a-new-react-project.md#production-grade-react-frameworks) поддерживают использование TypeScript. Для установки следуйте руководству по конкретным фреймворкам:
+Все [продуктовые React-фреймворки](./creating-a-react-app.md#production-grade-react-frameworks) поддерживают использование TypeScript. Для установки следуйте руководству по конкретным фреймворкам:
 
 -   [Next.js](https://nextjs.org/docs/pages/building-your-application/configuring/typescript)
 -   [Remix](https://remix.run/docs/en/1.19.2/guides/typescript)

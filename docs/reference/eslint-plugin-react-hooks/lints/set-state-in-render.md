@@ -109,6 +109,6 @@ function Counter({max}) {
 
 Теперь сеттер выполняется только в ответ на клик, React нормально завершает рендер, и `count` никогда не переходит за `max`.
 
-В редких случаях состояние нужно поправить по данным из предыдущих рендеров. Тогда следуйте [этому паттерну](https://react.dev/reference/react/useState#storing-information-from-previous-renders) условной установки состояния.
+В редких случаях состояние нужно поправить по данным из предыдущих рендеров. Тогда следуйте [этому паттерну](../../react/useState.md#storing-information-from-previous-renders) условной установки состояния.
 
 <small>:material-information-outline: Источник &mdash; [https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-render](https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-render)</small>

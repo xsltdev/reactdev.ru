@@ -816,20 +816,20 @@ function Counter() {
         const abortRef = useRef(null);
         const [count, dispatchAction, isPending] = useActionState(updateCartAction, 0);
 
-        async function addAction() {
+        function addAction() {
             if (abortRef.current) {
                 abortRef.current.abort();
             }
             abortRef.current = new AbortController();
-            await dispatchAction({ type: 'ADD', signal: abortRef.current.signal });
+            dispatchAction({ type: 'ADD', signal: abortRef.current.signal });
         }
 
-        async function removeAction() {
+        function removeAction() {
             if (abortRef.current) {
                 abortRef.current.abort();
             }
             abortRef.current = new AbortController();
-            await dispatchAction({ type: 'REMOVE', signal: abortRef.current.signal });
+            dispatchAction({ type: 'REMOVE', signal: abortRef.current.signal });
         }
 
         return (
@@ -1210,6 +1210,69 @@ function Counter() {
 </RSC>
 
 Подробнее об использовании действий с формами — в документации [`<form>`](../react-dom/components/form.md#handle-form-submission-with-a-server-function).
+
+#### Отображение ошибок проверки и сохранение значений формы {#displaying-validation-errors-and-preserving-form-values}
+
+Верните из действия ошибки проверки и отправленные значения, чтобы показать ошибку и не очищать затронутые поля. Попробуйте отправить имя короче трёх символов:
+
+```js
+import { useActionState } from 'react';
+import { updateName } from './api.js';
+
+const initialState = {
+    error: null,
+    submitted: null,
+};
+
+export default function UpdateName() {
+    const [state, submitAction, isPending] = useActionState(
+        updateName,
+        initialState
+    );
+
+    return (
+        <form action={submitAction}>
+            <label>
+                Name:{' '}
+                <input
+                    name="name"
+                    defaultValue={state.submitted?.get('name') ?? ''}
+                    disabled={isPending}
+                />
+            </label>
+            <button type="submit" disabled={isPending}>
+                Save
+            </button>
+            {state.error && <p>{state.error}</p>}
+        </form>
+    );
+}
+```
+
+```js
+export async function updateName(previousState, formData) {
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    const name = formData.get('name');
+    if (typeof name !== 'string' || name.trim().length < 3) {
+        return {
+            error: 'Name must be at least three characters long',
+            submitted: formData,
+        };
+    }
+    return {
+        error: null,
+        submitted: null,
+    };
+}
+```
+
+Когда проверка не проходит, `updateName` возвращает ошибку и отправленный `FormData`. Компонент использует отправленное имя как новое `defaultValue` поля, поэтому автоматический сброс формы React его сохраняет. Когда проверка проходит, `submitted` равен `null`, поэтому автоматический сброс очищает поле.
+
+<RSC>
+
+Пример выше выполняет `updateName` в браузере. Чтобы показать ошибку и сохранить отправленное имя до загрузки JavaScript, сделайте `updateName` [серверной функцией](../rsc/server-functions.md). Продолжайте передавать `submitAction` в проп `action` формы. Тогда React сможет показать возвращённое серверной функцией значение до завершения гидратации. Настройка описана в разделе [сохранение значений формы до загрузки JavaScript](../react-dom/components/form.md#preserving-form-values-before-javascript-loads). На страницах с динамическим содержимым для прогрессивного улучшения можно также использовать необязательный параметр [`permalink`](#parameters).
+
+</RSC>
 
 ### Обработка ошибок {#handling-errors}
 

@@ -8,7 +8,7 @@ description: React с самого начала был разработан дл
 
 !!!tip "В этом разделе"
 
-    -   [Как создать приложение React](start-a-new-react-project.md)
+    -   [Как создать приложение React](creating-a-react-app.md)
     -   [Как собрать приложение React с нуля](build-a-react-app-from-scratch.md)
     -   [Как добавить React в существующий проект](add-react-to-an-existing-project.md)
     -   [Как настроить редактор](editor-setup.md)
@@ -31,7 +31,7 @@ description: React с самого начала был разработан дл
 
 ## Создание приложения React {#creating-a-react-app}
 
-Если вы хотите начать новое приложение React, [создайте его](start-a-new-react-project.md) с помощью рекомендуемого фреймворка.
+Если вы хотите начать новое приложение React, [создайте его](creating-a-react-app.md) с помощью рекомендуемого фреймворка.
 
 ## Сборка приложения React с нуля {#build-a-react-app-from-scratch}
 

@@ -10,7 +10,7 @@ status: experimental
 
 !!!note ""
 
-    [Фреймворки на основе React](../../learn/start-a-new-react-project.md) часто обрабатывают загрузку ресурсов за вас, поэтому вы можете не вызывать этот API самостоятельно. За подробностями обращайтесь к документации вашего фреймворка.
+    [Фреймворки на основе React](../../learn/creating-a-react-app.md) часто обрабатывают загрузку ресурсов за вас, поэтому вы можете не вызывать этот API самостоятельно. За подробностями обращайтесь к документации вашего фреймворка.
 
 <big>`preloadModule` позволяет вам с нетерпением получить модуль ESM, который вы ожидаете использовать.</big>
 
@@ -47,6 +47,7 @@ function AppRoot() {
     -   `crossOrigin`: строка. Политика [CORS](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/crossorigin), которую следует использовать. Возможные значения: `anonymous` и `use-credentials`.
     -   `integrity`: строка. Криптографический хэш модуля для [проверки его подлинности](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity).
     -   `nonce`: строка. Криптографический [nonce для разрешения модуля](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/nonce) при использовании строгой политики безопасности содержимого.
+    -   `fetchPriority`: строка. Предлагает [относительный приоритет](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/fetchpriority) загрузки ресурса. Возможные значения: `auto` (по умолчанию), `high` и `low`.
 
 **Возвращаемое значение**
 

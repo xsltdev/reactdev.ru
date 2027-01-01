@@ -6,7 +6,7 @@ nav:
         - thinking-in-react.md
     - "Установка":
         - installation.md
-        - start-a-new-react-project.md
+        - creating-a-react-app.md
         - build-a-react-app-from-scratch.md
         - add-react-to-an-existing-project.md
     - "Настройка":

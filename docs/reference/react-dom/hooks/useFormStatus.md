@@ -1,14 +1,10 @@
 ---
-status: experimental
+description: useFormStatus — хук, который даёт информацию о статусе последней отправки формы
 ---
 
 # useFormStatus
 
-!!!example "Canary"
-
-    Хук `useFormStatus` в настоящее время доступен только в канале React canary и экспериментальном канале. Подробнее о [каналах выпуска React здесь](https://react.dev/community/versioning-policy#all-release-channels).
-
-<big>`useFormStatus` - это хук, который предоставляет вам информацию о статусе последней отправки формы.</big>
+<big>`useFormStatus` — хук, который даёт информацию о статусе последней отправки формы.</big>
 
 ```js
 const { pending, data, method, action } = useFormStatus();
@@ -50,7 +46,7 @@ export default App() {
 
 Объект `status` со следующими свойствами:
 
--   `pending`: Булево. Если `true`, это означает, что родительская `<form>` ожидает отправки. В противном случае - `false`.
+-   `pending`: булево. `true`, пока родительская `<form>` отправляет действие или [выполняет переход из `onSubmit`](#display-a-pending-state-with-an-onsubmit-handler). Иначе `false`.
 
 -   `data`: Объект, реализующий интерфейс [`FormData`](https://developer.mozilla.org/docs/Web/API/FormData), который содержит данные, отправляемые родительской `<form>`. Если нет активной отправки или нет родительской `<form>`, то это будет `null`.
 
@@ -103,6 +99,52 @@ export default App() {
 
     <iframe src="https://codesandbox.io/embed/2qyqy4?view=Editor+%2B+Preview&module=%2Fsrc%2FApp.js" style="width:100%; height: 500px; border:0; border-radius: 4px; overflow:hidden;" title="serene-satoshi-2qyqy4" allow="accelerometer; ambient-light-sensor; camera; encrypted-media; geolocation; gyroscope; hid; microphone; midi; payment; usb; vr; xr-spatial-tracking" sandbox="allow-forms allow-modals allow-popups allow-presentation allow-same-origin allow-scripts"></iframe>
 
+### Отображение состояния ожидания с обработчиком `onSubmit` {#display-a-pending-state-with-an-onsubmit-handler}
+
+Если отправку формы нужно обработать в обработчике события `onSubmit`, а не передавать функцию в [проп `<form action>`](../components/form.md#handle-form-submission-with-an-action-prop), вызовите [`event.preventDefault()`](https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault) и [запустите переход](../../react/startTransition.md) в том же обработчике. Тогда компонент внутри формы сможет прочитать состояние ожидания через `useFormStatus`, пока действие выполняется.
+
+```js
+import { startTransition } from 'react';
+import { useFormStatus } from 'react-dom';
+import { submitForm } from './submitForm.js';
+
+function SubmitButton() {
+    const { pending } = useFormStatus();
+    return (
+        <button type="submit" disabled={pending}>
+            {pending ? 'Submitting...' : 'Submit'}
+        </button>
+    );
+}
+
+function Form({ submitAction }) {
+    function handleSubmit(e) {
+        e.preventDefault();
+        const formData = new FormData(e.currentTarget);
+        startTransition(async () => {
+            await submitAction(formData);
+        });
+    }
+
+    return (
+        <form onSubmit={handleSubmit}>
+            <input name="query" />
+            <SubmitButton />
+        </form>
+    );
+}
+
+export default function App() {
+    async function submitAction(formData) {
+        await submitForm(formData);
+    }
+
+    return <Form submitAction={submitAction} />;
+}
+```
+
+В отличие от функции в пропе `<form action>`, такая обработка отправки [не сбрасывает форму автоматически](../components/form.md#other-ways-to-control-form-resets).
+
 !!!warning "`useFormStatus` не будет возвращать информацию о статусе для `<form>`, отображаемой в том же компоненте"
 
     Хук `useFormStatus` возвращает информацию о статусе только для родительской `<form>`, но не для всех `<form>`, отображаемых в том же компоненте, который вызывает хук, или в дочерних компонентах.
@@ -144,51 +186,30 @@ export default App() {
 === "UsernameForm.js"
 
     ```js
-    import { useState, useMemo, useRef } from 'react';
     import { useFormStatus } from 'react-dom';
 
     export default function UsernameForm() {
-    	const { pending, data } = useFormStatus();
+        const { pending, data } = useFormStatus();
 
-    	const [showSubmitted, setShowSubmitted] = useState(
-    		false
-    	);
-    	const submittedUsername = useRef(null);
-    	const timeoutId = useRef(null);
-
-    	useMemo(() => {
-    		if (pending) {
-    			submittedUsername.current = data?.get(
-    				'username'
-    			);
-    			if (timeoutId.current != null) {
-    				clearTimeout(timeoutId.current);
-    			}
-
-    			timeoutId.current = setTimeout(() => {
-    				timeoutId.current = null;
-    				setShowSubmitted(false);
-    			}, 2000);
-    			setShowSubmitted(true);
-    		}
-    	}, [pending, data]);
-
-    	return (
-    		<>
-    			<label>Request a Username: </label>
-    			<br />
-    			<input type="text" name="username" />
-    			<button type="submit" disabled={pending}>
-    				{pending ? 'Submitting...' : 'Submit'}
-    			</button>
-    			{showSubmitted ? (
-    				<p>
-    					Submitted request for username:{' '}
-    					{submittedUsername.current}
-    				</p>
-    			) : null}
-    		</>
-    	);
+        return (
+            <div>
+                <h3>Request a Username: </h3>
+                <input
+                    type="text"
+                    name="username"
+                    disabled={pending}
+                />
+                <button type="submit" disabled={pending}>
+                    Submit
+                </button>
+                <br />
+                <p>
+                    {data
+                        ? `Requesting ${data?.get('username')}...`
+                        : ''}
+                </p>
+            </div>
+        );
     }
     ```
 
@@ -197,19 +218,23 @@ export default App() {
     ```js
     import UsernameForm from './UsernameForm';
     import { submitForm } from './actions.js';
+    import { useRef } from 'react';
 
     export default function App() {
-    	return (
-    		<form action={submitForm}>
-    			<UsernameForm />
-    		</form>
-    	);
+        const ref = useRef(null);
+        return (
+            <form
+                ref={ref}
+                action={async (formData) => {
+                    await submitForm(formData);
+                    ref.current.reset();
+                }}
+            >
+                <UsernameForm />
+            </form>
+        );
     }
     ```
-
-=== "CodeSandbox"
-
-    <iframe src="https://codesandbox.io/embed/sdgy2s?view=Editor+%2B+Preview&module=%2Fsrc%2FUsernameForm.js" style="width:100%; height: 500px; border:0; border-radius: 4px; overflow:hidden;" title="zen-shannon-sdgy2s" allow="accelerometer; ambient-light-sensor; camera; encrypted-media; geolocation; gyroscope; hid; microphone; midi; payment; usb; vr; xr-spatial-tracking" sandbox="allow-forms allow-modals allow-popups allow-presentation allow-same-origin allow-scripts"></iframe>
 
 ## Решение проблем {#troubleshooting}
 

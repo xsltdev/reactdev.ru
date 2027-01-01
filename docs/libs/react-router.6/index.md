@@ -5,11 +5,15 @@ hide:
 
 # React Router 6
 
+!!!warning "Архив"
+
+    Это перевод документации React Router v6. Актуальная документация находится здесь: [React Router](../react-router/index.md).
+
 !!!tip "Внимание"
 
     Это перевод документации по **[React Router v6](https://reactrouter.com/en/main)**
 
-    Перевод пятой версии здесь &mdash; [React Router v5](../react-router.md)
+    Перевод пятой версии здесь &mdash; [React Router v5](../react-router.5.md)
 
 <div class="grid cards" markdown>
 
